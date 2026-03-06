@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Issues Tracker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="issues-body">
+  <nav class="navbar">
+    <div class="nav-left">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/25/25231.png"
+        alt="GitHub Logo"
+        class="nav-logo"
+      />
+      <h2>GitHub Issues Tracker</h2>
+    </div>
+
+    <div class="nav-right">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search issues..." />
+        <button id="searchBtn" class="primary-btn small-btn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Search
+        </button>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle-btn">🌙</button>
+
+      <button id="logoutBtn" class="outline-btn small-btn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <section class="issues-section">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="all">All</button>
+        <button class="tab-btn" data-tab="open">Open</button>
+        <button class="tab-btn" data-tab="closed">Closed</button>
+      </div>
+
+      <div class="issues-header">
+        <div class="issues-header-left">
+          <div class="issues-icon">
+            <i class="fa-solid fa-bug"></i>
+          </div>
+          <div>
+            <h3><span id="issueCount">0</span> Issues</h3>
+            <p>Track and manage your project issues</p>
+          </div>
+        </div>
+
+        <div class="issues-header-right">
+          <span class="marker">
+            <span class="dot open-dot"></span> Open
+          </span>
+          <span class="marker">
+            <span class="dot closed-dot"></span> Closed
+          </span>
+        </div>
+      </div>
+
+      <div id="loader" class="loader-container hidden">
+        <div class="loader"></div>
+      </div>
+
+      <div id="issuesContainer" class="issues-grid"></div>
+    </section>
+  </main>
+
+  <div id="issueModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close-btn">Close</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
